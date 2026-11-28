@@ -17,25 +17,28 @@ class Game < Gosu::Window
         @current_move_spd = @move_spd
         @move_buttons_pressed = 0
         @fireballs = [Fireball.new(@dodger_x, @dodger_y)]
+
+        @fire_rate = 1
+        @last_fireball_shot = 0
     end
 
-    def spawn_fireball_left_side
-        fireball_size = Gosu.random(30 - @fireball_variation_size/2, 30 + @fireball_variation_size/2)
-        fireball_pos_x = Gosu.random(@fireball_variation_pos*-1, 0)
-        fireball_pos_y = Gosu.random(0, height - @fireball_heigth)
-        fireball_spd_x = @fireball_universal_spd 
-        fireball_spd_y = 0
-        deletion_threshold = @screen_size[0] + @fireball_width
-
-        @fireballs << {
-            x: fireball_pos_x,
-            y: fireball_pos_y,
-            spd_x: fireball_spd_x,
-            spd_y: fireball_spd_y,
-            thresh: deletion_threshold,
-            size: fireball_size
-        }
-    end
+#    def spawn_fireball_left_side
+#        fireball_size = Gosu.random(30 - @fireball_variation_size/2, 30 + @fireball_variation_size/2)
+#        fireball_pos_x = Gosu.random(@fireball_variation_pos*-1, 0)
+#        fireball_pos_y = Gosu.random(0, height - @fireball_heigth)
+#        fireball_spd_x = @fireball_universal_spd 
+#        fireball_spd_y = 0
+#        deletion_threshold = @screen_size[0] + @fireball_width
+#
+#        @fireballs << {
+#            x: fireball_pos_x,
+#            y: fireball_pos_y,
+#            spd_x: fireball_spd_x,
+#            spd_y: fireball_spd_y,
+#            thresh: deletion_threshold,
+#            size: fireball_size
+#        }
+#    end
 
     #Funktionen nedan var en testfunktion:
 #    def spawn_fireball
@@ -69,8 +72,10 @@ class Game < Gosu::Window
         @dodger_x = @dodger_x.clamp(0, width - @dodger_width)
         @dodger_y = @dodger_y.clamp(0, height - @dodger_height)
 
-        if Gosu.button_down?(Gosu::KB_SPACE)
+        if Gosu.milliseconds - @last_fireball_shot >= (@fire_rate * 1000)
             @fireballs << Fireball.new(@dodger_x, @dodger_y) #Skickar med spelarens position
+            @last_fireball_shot = Gosu.milliseconds
+            @fire_rate = Gosu::random(0.0, 0.5)
         end
 
         @fireballs.each do |fireball|
