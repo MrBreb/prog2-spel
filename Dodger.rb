@@ -16,7 +16,7 @@ class Game < Gosu::Window
         @move_spd = 5
         @current_move_spd = @move_spd
         @move_buttons_pressed = 0
-        @fireballs = [Fireball.new(@dodger_x, @dodger_y)]
+        @fireballs = []
 
         @fire_rate = 1
         @last_fireball_shot = 0
@@ -73,9 +73,9 @@ class Game < Gosu::Window
         @dodger_y = @dodger_y.clamp(0, height - @dodger_height)
 
         if Gosu.milliseconds - @last_fireball_shot >= (@fire_rate * 1000)
-            @fireballs << Fireball.new(@dodger_x, @dodger_y) #Skickar med spelarens position
+            @fireballs << Fireball.new(@dodger_x + @dodger_width/2, @dodger_y + @dodger_height/2) #Skickar med spelarens position
             @last_fireball_shot = Gosu.milliseconds
-            @fire_rate = Gosu::random(0.0, 0.5)
+            @fire_rate = Gosu::random(0.5, 1) #Här ändrar man fire rate än så länge
         end
 
         @fireballs.each do |fireball|
@@ -95,7 +95,6 @@ class Game < Gosu::Window
 
     def draw
         Gosu.draw_rect(@dodger_x, @dodger_y, @dodger_width, @dodger_height, Gosu::Color::BLUE)
-
         
         @fireballs.each do |fireball|
             fireball.draw
