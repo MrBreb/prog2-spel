@@ -75,7 +75,7 @@ class Game < Gosu::Window
         if Gosu.milliseconds - @last_fireball_shot >= (@fire_rate * 1000)
             @fireballs << Fireball.new(@dodger_x + @dodger_width/2, @dodger_y + @dodger_height/2) #Skickar med spelarens position
             @last_fireball_shot = Gosu.milliseconds
-            @fire_rate = Gosu::random(0, 0) #Här ändrar man fire rate än så länge
+            @fire_rate = Gosu::random(0.5, 1) #Här ändrar man fire rate än så länge
         end
 
         @fireballs.each do |fireball|
